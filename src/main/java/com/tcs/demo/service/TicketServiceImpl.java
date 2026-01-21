@@ -6,8 +6,8 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-@Service    // ✅ VERY IMPORTANT
-public class TicketServiceImpl implements TicketService {
+@Service
+public class TicketServiceImpl {
 
     private final TicketRepository ticketRepository;
 
@@ -15,34 +15,20 @@ public class TicketServiceImpl implements TicketService {
         this.ticketRepository = ticketRepository;
     }
 
-    @Override
-    public Ticket bookTicket(Ticket ticket) {
-        ticket.setStatus("CONFIRMED");
+    public Ticket saveTicket(Ticket ticket) {
         return ticketRepository.save(ticket);
     }
 
-    @Override
-    public Ticket getTicket(Integer id) {
-        return ticketRepository.findById(id).orElseThrow();
-    }
-
-    @Override
     public List<Ticket> getAllTickets() {
         return ticketRepository.findAll();
     }
 
-    @Override
-    public Ticket updateTicket(Integer id, Ticket ticket) {
-        Ticket existing = getTicket(id);
-        existing.setPassenger(ticket.getPassenger());
-        existing.setTicketPrice(ticket.getTicketPrice());
-        existing.setStatus(ticket.getStatus());
-        return ticketRepository.save(existing);
+    public Ticket getTicketById(Long id) {
+        return ticketRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Ticket not found: " + id));
     }
 
-    @Override
-    public String deleteTicket(Integer id) {
+    public void deleteTicket(Long id) {
         ticketRepository.deleteById(id);
-        return "Deleted Successfully";
     }
 }

@@ -1,33 +1,41 @@
+package com.tcs.demo.entity;
 
-	package com.tcs.demo.entity;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 
-	import jakarta.persistence.*;
+@Entity
+public class Ticket {
 
-	@Entity
-	@Table(name = "tickets")
-	public class Ticket {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-	    @Id
-	    @GeneratedValue(strategy = GenerationType.IDENTITY)
-	    private Integer ticketId;
+    private String status;
+    private Double ticketPrice;
+    private String name;
+    private String email;
+    private String source;
+    private String destination;
 
-	    private String status;
-	    private Double ticketPrice;
+    public Long getId() { return id; }
 
-	    @Embedded
-	    private Passenger passenger;
+    public String getStatus() { return status; }
+    public void setStatus(String status) { this.status = status; }
 
-	    public Ticket() {}
+    public Double getTicketPrice() { return ticketPrice; }
+    public void setTicketPrice(Double ticketPrice) { this.ticketPrice = ticketPrice; }
 
-	    public Integer getTicketId() { return ticketId; }
-	    public String getStatus() { return status; }
-	    public Double getTicketPrice() { return ticketPrice; }
-	    public Passenger getPassenger() { return passenger; }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
 
-	    public void setTicketId(Integer ticketId) { this.ticketId = ticketId; }
-	    public void setStatus(String status) { this.status = status; }
-	    public void setTicketPrice(Double ticketPrice) { this.ticketPrice = ticketPrice; }
-	    public void setPassenger(Passenger passenger) { this.passenger = passenger; }
-	}
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
 
+    public String getSource() { return source; }
+    public void setSource(String source) { this.source = source; }
 
+    public String getDestination() { return destination; }
+    public void setDestination(String destination) { this.destination = destination; }
+}

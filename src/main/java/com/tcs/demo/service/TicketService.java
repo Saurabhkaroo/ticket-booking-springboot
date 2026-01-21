@@ -4,10 +4,8 @@ import com.tcs.demo.entity.Ticket;
 import java.util.List;
 
 public interface TicketService {
-
-    Ticket bookTicket(Ticket ticket);
-    Ticket getTicket(Integer id);
+    Ticket saveTicket(Ticket ticket);
     List<Ticket> getAllTickets();
-    Ticket updateTicket(Integer id, Ticket ticket);
-    String deleteTicket(Integer id);
+    Ticket getTicketById(Integer id);
+    void deleteTicket(Integer id);
 }
